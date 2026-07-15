@@ -1,0 +1,333 @@
+<div class="dashboard animate-fade-in">
+
+  <div class="dashboard-header">
+    <div class="welcome-section">
+      <h1 class="welcome-title">Welcome to the Library Dashboard 👋</h1>
+      <span class="wave"></span>
+      <p class="welcome-subtitle">Here's what's happening in your library today.</p>
+    </div>
+
+    <button
+      class="customize-btn"
+      (click)="toggleCustomize()">
+      <span class="btn-icon">{{ editMode ? '💾' : '⚙️' }}</span>
+      <span class="btn-text">{{ editMode ? 'Save Layout' : 'Customize Dashboard' }}</span>
+    </button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <mat-card
+      class="stats-card stats-card-{{i}}"
+      [ngClass]="currentView"
+      *ngFor="let card of stats; let i = index"
+      [routerLink]="card.route">
+      <div class="stats-card-body">
+        <div class="stats-icon-wrapper" [ngClass]="'icon-bg-' + i">
+          <span class="stats-icon">{{card.icon}}</span>
+        </div>
+        <div class="stats-card-info">
+          <span class="stats-title">{{card.title}}</span>
+          <h3 class="stats-value">{{card.value}}</h3>
+          <div class="stats-footer">
+            <div class="stats-trend" [ngClass]="i === 4 ? 'trend-down' : 'trend-up'">
+              <span class="trend-arrow">{{ i === 4 ? '↓' : '↑' }}</span>
+              <span class="trend-text">
+                {{ i === 0 ? '+35 this month' : '' }}
+                {{ i === 1 ? '+18 this month' : '' }}
+                {{ i === 2 ? '+23 this month' : '' }}
+                {{ i === 3 ? '+16 this month' : '' }}
+                {{ i === 4 ? '-5 this month' : '' }}
+              </span>
+            </div>
+            <div class="stats-arrow" [ngClass]="'arrow-bg-' + i">➤</div>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Draggable widget grid -->
+  <div
+    class="dashboard-widgets"
+    [class.edit-mode]="editMode"
+    cdkDropList
+    [cdkDropListData]="dashboardCards"
+    (cdkDropListDropped)="drop($event)">
+
+    <div
+      *ngFor="let card of dashboardCards"
+      cdkDrag
+      [cdkDragDisabled]="!editMode"
+      class="widget-wrapper"
+      [ngClass]="'widget-' + card">
+
+      <div class="drag-handle" *ngIf="editMode">⠿ Drag to move</div>
+
+      <!-- Monthly Chart -->
+      <div *ngIf="card === 'monthly'" class="widget-card monthly-card">
+        <div class="widget-header">
+          <h2>📈 Monthly Visitors vs Books Issued</h2>
+          <div class="widget-actions">
+            <select class="chart-filter-floating" (change)="changePeriod($event)">
+              <option value="monthly">Monthly</option>
+              <option value="weekly">Weekly</option>
+              <option value="daily">Daily</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-canvas-wrapper">
+          <canvas
+            baseChart
+            [data]="monthlyChartData"
+            [type]="'bar'"
+            [options]="monthlyChartOptions">
+          </canvas>
+        </div>
+      </div>
+
+      <!-- Library Overview -->
+      <div *ngIf="card === 'pie'" class="widget-card pie-card">
+        <div class="widget-header">
+          <h2>Library Overview</h2>
+        </div>
+        <div class="pie-card-content">
+          <div class="chart-container chart-container-pie">
+            <canvas
+              baseChart
+              [data]="doughnutChartData"
+              [type]="pieChartType"
+              [options]="pieChartOptions">
+            </canvas>
+            <div class="chart-center-text">
+              <span class="center-value"></span>
+              <span class="center-label">Overview</span>
+            </div>
+          </div>
+          <div class="custom-legend">
+            <div class="legend-item" *ngFor="let item of overviewItems">
+              <div class="legend-item-left">
+                <span class="legend-color-dot" [style.backgroundColor]="item.color"></span>
+                <span class="legend-icon-text">{{ item.label }}</span>
+              </div>
+              <span class="legend-value-group">
+                <span class="legend-count" [ngClass]="item.class">{{ item.count }}</span>
+                <span class="legend-percentage">({{ item.percentage }})</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Books -->
+      <div *ngIf="card === 'topbooks'" class="widget-card top-books-modern">
+        <div class="top-header">
+          <h2>📚 Top Borrowed Books</h2>
+          <span class="popular-badge">⭐ Most Popular</span>
+        </div>
+        <p class="sub-title">📈 Based on total times borrowed</p>
+
+        <div class="book-rank-list">
+          <div class="book-rank-card" *ngFor="let book of topBooks; let i = index">
+            <div class="rank" [ngClass]="'rank-' + (i+1)">
+              {{ i + 1 }}
+            </div>
+            <div class="book-info">
+              <h3>{{book.title}}</h3>
+              <div class="progress-track">
+                <div class="progress-fill" [ngClass]="'fill-' + (i+1)" [style.width.%]="(book.count / 25) * 100"></div>
+              </div>
+            </div>
+            <div class="count">
+              <span class="count-number">{{book.count}}</span>
+              <span class="count-label">times</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="borrow-footer">
+          <div class="footer-stat">
+            <span class="footer-stat-label">👥 Total Borrowings</span>
+            <span class="footer-stat-value">70</span>
+          </div>
+          <div class="footer-stat">
+            <span class="footer-stat-label">📅 Last Updated</span>
+            <span class="footer-stat-value">Today</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity -->
+      <div *ngIf="card === 'activity'" class="widget-card activity-card">
+        <div class="widget-header">
+          <h2>📌 Recent Activity</h2>
+        </div>
+        <div class="activity-timeline">
+          <div class="timeline-item">
+            <span class="activity-border border-blue"></span>
+            <div class="timeline-icon-circle bg-blue">📖</div>
+            <div class="timeline-content">
+              <span class="timeline-text">Angular Guide issued to Rahul</span>
+              <span class="timeline-time">2 hours ago</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="activity-border border-purple"></span>
+            <div class="timeline-icon-circle bg-purple">👤</div>
+            <div class="timeline-content">
+              <span class="timeline-text">New Member Registered</span>
+              <span class="timeline-time">5 hours ago</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="activity-border border-green"></span>
+            <div class="timeline-icon-circle bg-green">📚</div>
+            <div class="timeline-content">
+              <span class="timeline-text">MongoDB Handbook Added</span>
+              <span class="timeline-time">1 day ago</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="activity-border border-orange"></span>
+            <div class="timeline-icon-circle bg-orange">💰</div>
+            <div class="timeline-content">
+              <span class="timeline-text">Fine Collected ₹50</span>
+              <span class="timeline-time">2 days ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Returns -->
+      <div *ngIf="card === 'returns'" class="widget-card returns-card">
+        <div class="widget-header">
+          <h2>📅 Upcoming Returns</h2>
+        </div>
+        <div class="returns-list">
+          <div class="return-item-modern" *ngFor="let item of upcomingReturns">
+            <h4 class="return-book-title">{{item.book}}</h4>
+            <span class="return-member-name">👤 {{item.member}}</span>
+            <span class="due-badge-pill">Due: {{item.dueDate}}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overdue -->
+      <div *ngIf="card === 'overdue'" class="widget-card overdue-card row3-card" routerLink="/overdue">
+        <div class="widget-header">
+          <h2>⚠️ Overdue Members</h2>
+        </div>
+        <div class="overdue-list-modern">
+          <div class="overdue-item-modern" *ngFor="let member of overdueMembers">
+            <div class="overdue-profile-sec">
+              <div class="profile-avatar">
+                <span>{{ member.name.substring(0, 1) }}</span>
+              </div>
+              <div class="overdue-details">
+                <h4>{{member.name}}</h4>
+                <p>{{member.book}}</p>
+              </div>
+            </div>
+            <div class="overdue-red-badge">
+              <span class="overdue-number">{{member.overdueDays}}</span>
+              <span class="overdue-label">Days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fine -->
+      <div *ngIf="card === 'fine'" class="widget-card fine-modern row3-card">
+        <div class="widget-header">
+          <h2>💰 Fine Collection Summary</h2>
+        </div>
+        <div class="fine-stacked-cards">
+          <div class="fine-stacked-card collected-card">
+            <div class="fine-card-icon-circle green-theme">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" class="fine-svg">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="fine-card-content">
+              <span class="fine-label">Total Collected</span>
+              <h3 class="fine-amount green-text">₹2500</h3>
+            </div>
+          </div>
+          <div class="fine-stacked-card pending-card">
+            <div class="fine-card-icon-circle orange-theme">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" class="fine-svg">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <div class="fine-card-content">
+              <span class="fine-label">Pending Amount</span>
+              <h3 class="fine-amount orange-text">₹700</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent -->
+      <div *ngIf="card === 'recent'" class="widget-card recent-books-card row3-card">
+        <div class="widget-header1">
+          <h2>📚 Recently Added Books</h2>
+        </div>
+        <div class="recent-books-list">
+          <div *ngFor="let book of recentBooks; let i = index" 
+               class="recent-book-row"
+               [style.animationDelay]="(i*0.1) + 's'">
+            <div class="recent-book-cover" [ngClass]="'book-cover-' + i">
+              <div class="book-spine"></div>
+              <div class="book-design">
+                <!-- For Angular -->
+                <svg *ngIf="i === 0" viewBox="0 0 24 24" class="book-logo">
+                  <path fill="#ffffff" d="M12 2L2 6l2 11 8 5 8-5 2-11L12 2zm0 3.5l6.5 2.5v1.5L12 8.3v-2.8zm0 4.1l6.5 1.2-6.5 4.5v-5.7zm-6.5-1.6L12 5.5v2.8L5.5 9.5V8.0zm0 1.5L12 10.7v5.7L5.5 11.9v-1.4z"/>
+                </svg>
+                <!-- For MongoDB -->
+                <svg *ngIf="i === 1" viewBox="0 0 24 24" class="book-logo">
+                  <path fill="#ffffff" d="M12 2C11.5 2 6 7 6 12C6 16.5 9.5 20.5 12 22C14.5 20.5 18 16.5 18 12C18 7 12.5 2 12 2ZM12 18.5C11 18.5 9.5 17 9.5 14C9.5 10.5 12 7.5 12 7.5C12 7.5 14.5 10.5 14.5 14C14.5 17 13 18.5 12 18.5Z"/>
+                </svg>
+                <!-- For React -->
+                <svg *ngIf="i === 2" viewBox="0 0 24 24" class="book-logo">
+                  <path fill="#ffffff" d="M12 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm0-7c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10-4.48-10-10-10zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                  <circle cx="12" cy="12" r="2" fill="#ffffff"/>
+                </svg>
+                <!-- For Java -->
+                <svg *ngIf="i === 3" viewBox="0 0 24 24" class="book-logo">
+                  <path fill="#ffffff" d="M2 21h18v-2H2v2zM20 8h-2V5h2v3zm-4-5H4v14h12V3zm-2 12H6V5h8v10z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="recent-book-details">
+              <span class="recent-book-title">{{book}}</span>
+              <span class="recent-book-date">{{ ['24 June 2026', '22 June 2026', '20 June 2026', '18 June 2026'][i] || 'Recently' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active -->
+      <div *ngIf="card === 'active'" class="widget-card active-members-radial row3-card">
+        <div class="widget-header">
+          <h2>👥 Most Active Members</h2>
+        </div>
+        <div class="member-grid-modern">
+          <div class="member-card-modern" *ngFor="let member of activeMembers; let i = index">
+            <div class="member-badge">#{{ i + 1 }}</div>
+            <div class="progress-circle-wrapper">
+              <div class="progress-circle-modern" [ngClass]="['purple','blue','green'][i]">
+                <span class="circle-value">{{member.books}}</span>
+              </div>
+            </div>
+            <h3 class="member-name-text">{{member.name}}</h3>
+            <span class="member-books-read">{{member.books}} Books</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,25 @@
+<div class="return-container">
+    <h2>Returned Books</h2>
+    <div class="summary-card">
+        Total Returned Books: {{ returns.length }}
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Book Title</th>
+                <th>Member Name</th>
+                <th>Return Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let return of returns">
+                <td>{{ return.id }}</td>
+                <td>{{ return.bookTitle }}</td>
+                <td>{{ return.memberName }}</td>
+                <td>{{ return.returnDate  }}</td>
+            </tr>
+        </tbody>
+    </table>
+    
+</div>

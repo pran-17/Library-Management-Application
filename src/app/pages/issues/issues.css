@@ -1,0 +1,67 @@
+.issues-container {
+  padding: 24px;
+}
+
+h2{
+  margin-bottom:20px;
+  color:#1e293bdd;
+  font-size:30px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(118, 117, 117, 0.1);
+}
+
+th{
+  background:#3281ff;
+  color:white;
+  padding:15px;
+  text-align:left;
+  font-size:16px;
+}
+
+td{
+  padding:15px;
+  border-bottom:1px solid #e5e7eb;
+  color:#1e293b;
+}
+
+tr:hover{
+  background:#f9f7f7e8;
+  transition:0.3s;
+  box-shadow:0 6px 15px rgba(254, 45, 94, 0.899);
+}
+
+tr:last-child td{
+  border-bottom:none;
+}
+
+/* Status Color Example */
+td:last-child{
+  font-weight:bold;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+  table{
+    display:block;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+
+}
+.summary-card{
+  display:inline-block;
+  background:#e927f3;
+  color:rgb(252, 249, 249);
+  padding:10px 20px;
+  border-radius:10px; 
+  margin-bottom:18px;
+  font-weight:bold;
+}

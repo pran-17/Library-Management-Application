@@ -1,0 +1,137 @@
+.members-container{
+  padding:20px;
+}
+
+.members-container h2{
+  font-size:32px;
+  margin-bottom:20px;
+  color:#1e293b;
+}
+
+.top-controls{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.member-count{
+  background:#4f7df3;
+  color:white;
+  padding:12px 20px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+.add-btn{
+  background:#22c55e;
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.add-btn:hover{
+  background:#16a34a;
+}
+
+/* Cards Layout */
+
+.members-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:20px;
+}
+
+.member-card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  transition:0.3s;
+  width:80%;
+}
+
+.member-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 20px rgba(179, 49, 249, 0.864);
+}
+
+
+.member-card h3{
+  color:#1e293b;      /* Name - Dark Blue */
+  font-size:28px;
+}
+
+.email{
+  color:#2563eb;      /* Blue */
+  font-size:20px;
+}
+
+.book{
+  color:#9333ea;      /* Purple */
+  font-size:20px;
+}
+
+.issue-date{
+  color:#141413;      /* Orange */
+  font-size:20px;
+}
+
+.return-date{
+  color:#10b981;      /* Green */
+  font-size:20px;
+}
+.status{
+  display:inline-block;
+  background:#22c55e;
+  color:white;
+  padding:6px 12px;
+  border-radius:20px;
+}
+
+.overdue{
+  background:#dc2626;
+}
+.member-form{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  margin:20px 0;
+}
+
+.member-form h3{
+  margin-bottom:20px;
+  color:#1e293b;
+  font-size:32px;
+}
+
+.member-form input{
+  width:100%;
+  padding:14px;
+  margin-bottom:15px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:16px;
+}
+
+.member-form input:focus{
+  outline:none;
+  border-color:#2563eb;
+}
+
+.save-btn{
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:12px 25px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.save-btn:hover{
+  background:#1d4ed8;
+}

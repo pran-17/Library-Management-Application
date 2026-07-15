@@ -1,0 +1,72 @@
+<div class="header">
+  <div class="search-wrapper">
+    <div class="header-controls">
+      <!-- Theme Switcher (Filter Box Dropdown) -->
+      <div class="view-mode-container" *ngIf="isDashboardRoute()">
+        <button class="view-mode-btn" (click)="toggleDropdown($event)">
+          <span class="btn-icon">{{ themeService.currentView() === 'modern' ? '🎨' : '💼' }}</span>
+          <span class="btn-text">{{ themeService.currentView() === 'modern' ? 'Modern View' : 'Professional View' }}</span>
+          <svg class="chevron-icon" [class.open]="isDropdownOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="view-mode-dropdown animate-scale-in" *ngIf="isDropdownOpen">
+          <button 
+            class="dropdown-option-btn modern-btn" 
+            [class.active]="themeService.currentView() === 'modern'" 
+            (click)="selectTheme('modern')">
+            🎨 Modern View
+          </button>
+          <button 
+            class="dropdown-option-btn professional-btn" 
+            [class.active]="themeService.currentView() === 'professional'" 
+            (click)="selectTheme('professional')">
+            💼 Professional View
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Box -->
+      <div class="search-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          class="search-box"
+          placeholder="Search books, members, issues..."
+          [(ngModel)]="searchText"
+          (input)="search()">
+        
+        <div class="search-results" *ngIf="searchText && searchResults.length > 0">
+          <div class="result" *ngFor="let item of searchResults" [routerLink]="item.route" (click)="clearSearch()">
+            <span class="result-type">{{ item.type }}</span>
+            <span class="result-name">{{ item.name }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-widgets">
+    <div class="date-widget">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="widget-icon">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+      <div class="date-text">
+        <span class="date-day">{{ currentDate }}</span>
+        <span class="date-weekday">{{ currentDay }}</span>
+      </div>
+    </div>
+
+    <div class="notification-widget" aria-label="Notifications">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bell-icon">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+      </svg>
+      <span class="notification-badge">3</span>
+    </div>
+  </div>
+</div>

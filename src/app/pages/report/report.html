@@ -1,0 +1,109 @@
+<div class="report-container">
+  <h2>📊 Library Reports</h2>
+
+  <!-- Search -->
+  <div class="search-container">
+    <input
+      type="text"
+      placeholder="Search reports..."
+      [(ngModel)]="searchText">
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="report-cards">
+    <div class="report-card card-books" [class.active-filter]="searchText.toLowerCase() === 'total books'" (click)="toggleFilter('Total Books')">
+      <div class="card-icon-wrapper">📚</div>
+      <div class="card-details">
+        <h3>Total Books</h3>
+        <p>5</p>
+      </div>
+    </div>
+
+    <div class="report-card card-members" [class.active-filter]="searchText.toLowerCase() === 'total members'" (click)="toggleFilter('Total Members')">
+      <div class="card-icon-wrapper">👥</div>
+      <div class="card-details">
+        <h3>Total Members</h3>
+        <p>30</p>
+      </div>
+    </div>
+
+    <div class="report-card card-issued" [class.active-filter]="searchText.toLowerCase() === 'issued books'" (click)="toggleFilter('Issued Books')">
+      <div class="card-icon-wrapper">📖</div>
+      <div class="card-details">
+        <h3>Issued Books</h3>
+        <p>3</p>
+      </div>
+    </div>
+
+    <div class="report-card card-returned" [class.active-filter]="searchText.toLowerCase() === 'returned books'" (click)="toggleFilter('Returned Books')">
+      <div class="card-icon-wrapper">↩️</div>
+      <div class="card-details">
+        <h3>Returned Books</h3>
+        <p>1</p>
+      </div>
+    </div>
+
+    <div class="report-card card-overdue" [class.active-filter]="searchText.toLowerCase() === 'overdue books'" (click)="toggleFilter('Overdue Books')">
+      <div class="card-icon-wrapper">⏰</div>
+      <div class="card-details">
+        <h3>Overdue Books</h3>
+        <p>2</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-grid">
+    <div class="chart-container">
+      <h2>📊 Library Overview</h2>
+      <canvas
+        baseChart
+        [data]="pieChartData"
+        [type]="pieChartType">
+      </canvas>
+    </div>
+    
+    <div class="chart-container">
+      <h2>📈 Monthly Visitors & Books Issued</h2>
+      <canvas
+        baseChart
+        [data]="monthlyChartData"
+        [type]="monthlyChartType"
+        height="400px">
+      </canvas>
+    </div>
+  </div>
+
+  <!-- Report Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Report Type</th>
+        <th>Count</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of filteredReportRows">
+        <td>{{row.type}}</td>
+        <td>{{row.count}}</td>
+        <td>
+          <span class="status-badge" [ngClass]="row.status.toLowerCase().replace(' ', '-')">{{row.status}}</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Export Buttons -->
+  <div class="export-buttons">
+    <button class="pdf-btn">
+      Export PDF
+    </button>
+    <button class="excel-btn">
+      Export Excel
+    </button>
+    <button class="print-btn">
+      Print Report
+    </button>
+  </div>
+</div>

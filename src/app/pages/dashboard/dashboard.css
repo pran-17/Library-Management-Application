@@ -1,0 +1,1815 @@
+.dashboard {
+  padding: 24px;
+  background: #f6f8fc;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ========================================================
+   HEADER SECTION
+   ======================================================== */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.welcome-section {
+  flex: 1;
+  min-width: 350px;
+}
+
+.welcome-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+
+  background: linear-gradient(135deg, #0e0e0e, #e55946, #2e09e9);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: welcomeGradient 6s ease infinite;
+}
+
+.welcome-title .wave {
+  font-size: 40px;
+  -webkit-text-fill-color: initial;
+  animation: wave 2s infinite;
+  transform-origin: 70% 70%;
+}
+
+.welcome-subtitle {
+  margin-top: 10px;
+  font-size: 25px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+@keyframes welcomeGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes wave {
+  0%   { transform: rotate(0deg); }
+  15%  { transform: rotate(14deg); }
+  30%  { transform: rotate(-8deg); }
+  45%  { transform: rotate(14deg); }
+  60%  { transform: rotate(-4deg); }
+  75%  { transform: rotate(10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.customize-btn {
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.customize-btn:hover {
+  background: #6d28d9;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+}
+
+.customize-btn:active {
+  transform: scale(0.98);
+}
+
+/* ========================================================
+   STATS CARDS GRID
+   ======================================================== */
+/* ========================================================
+   STATS CARDS GRID
+   ======================================================== */
+/* ========================================================
+   STATS CARDS GRID
+   ======================================================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.stats-card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 110px;
+}
+
+.stats-card:hover {
+  transform: translateY(-4px);
+}
+
+.stats-card-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+}
+
+.stats-icon-wrapper {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* Icon backgrounds */
+.icon-bg-0 {
+  background: #e0f2fe;
+}
+.icon-bg-1 {
+  background: #f3e8ff;
+}
+.icon-bg-2 {
+  background: #ffedd5;
+}
+.icon-bg-3 {
+  background: #dcfce7;
+}
+.icon-bg-4 {
+  background: #fee2e2;
+}
+
+.stats-card-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.stats-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+.stats-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 3px 0 0 0;
+  margin-top: 8px;
+  line-height: 1.1;
+}
+
+.stats-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  width: 100%;
+  gap: 4px;
+}
+
+.stats-trend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.trend-arrow {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.trend-text {
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.trend-up {
+  color: #10b981;
+}
+
+.trend-down {
+  color: #ef4444;
+}
+
+.stats-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight:bold;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.stats-card:hover .stats-arrow {
+  transform: translateX(3px);
+}
+
+/* Individual Card Styling & Custom Hover Effects */
+
+/* Card 0: Total Books (Blue) */
+.stats-card-0 {
+  border: 1.5px solid #bfdbfe !important;
+}
+.stats-card-0 .stats-title {
+  color: #0550f3;
+}
+.stats-card-0:hover {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.18);
+}
+.arrow-bg-0 {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+/* Card 1: Total Members (Purple) */
+.stats-card-1 {
+  border: 1.5px solid #e9d5ff !important;
+}
+.stats-card-1 .stats-title {
+  color: #7c3aed;
+}
+.stats-card-1:hover {
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.18);
+}
+.arrow-bg-1 {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+}
+
+/* Card 2: Books Issued (Orange) */
+.stats-card-2 {
+  border: 1.5px solid #fed7aa !important;
+}
+.stats-card-2 .stats-title {
+  color: #ea580c;
+}
+.stats-card-2:hover {
+  border-color: #f97316 !important;
+  box-shadow: 0 10px 25px rgba(249, 115, 22, 0.18);
+}
+.arrow-bg-2 {
+  background: linear-gradient(135deg, #f97316, #c2410c);
+}
+
+/* Card 3: Returned Books (Green) */
+.stats-card-3 {
+  border: 1.5px solid #bbf7d0 !important;
+}
+.stats-card-3 .stats-title {
+  color: #16a34a;
+}
+.stats-card-3:hover {
+  border-color: #10b981 !important;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.18);
+}
+.arrow-bg-3 {
+  background: linear-gradient(135deg, #10b981, #047857);
+}
+
+/* Card 4: Overdue Books (Red) */
+.stats-card-4 {
+  border: 1.5px solid #fecaca !important;
+}
+.stats-card-4 .stats-title {
+  color: #dc2626;
+}
+.stats-card-4:hover {
+  border-color: #ef4444 !important;
+  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.18);
+}
+.arrow-bg-4 {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+}
+
+/* ========================================================
+   PROFESSIONAL VIEW OVERRIDES (STATS CARDS ONLY)
+   ======================================================== */
+.stats-card.professional {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.stats-card.professional:hover {
+  border-color: #000000 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+}
+
+.stats-card.professional .stats-title {
+  color: #000000 !important;
+}
+
+.stats-card.professional .stats-value {
+  color: #334155 !important;
+}
+
+/* Gray trend text and colored trend arrows */
+.stats-card.professional .stats-trend {
+  display: flex;
+  align-items: center;
+}
+
+.stats-card.professional .trend-up .trend-arrow {
+  color: #16a34a !important; /* Elegant Green for positive trend */
+}
+
+.stats-card.professional .trend-down .trend-arrow {
+  color: #dc2626 !important; /* Elegant Red for negative trend */
+}
+
+.stats-card.professional .trend-up .trend-text,
+.stats-card.professional .trend-down .trend-text {
+  color: #94a3b8 !important; /* Gray trend text preserved */
+}
+
+/* Icons inside light gray circular background (full color logo as requested) */
+.stats-card.professional .stats-icon-wrapper {
+  background: #f1f5f9 !important;
+}
+
+/* Black circular navigation arrow */
+.stats-card.professional .stats-arrow {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+
+
+/* ========================================================
+   WIDGETS LAYOUT GRID (20-Column System)
+   ======================================================== */
+.dashboard-widgets {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.widget-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Widget Spans for Desktop */
+.widget-monthly {
+  grid-column: span 12;
+}
+
+.widget-pie {
+  grid-column: span 8;
+}
+
+.widget-topbooks {
+  grid-column: span 8;
+}
+
+.widget-activity {
+  grid-column: span 6;
+}
+
+.widget-returns {
+  grid-column: span 6;
+}
+
+.widget-active {
+  grid-column: span 5;
+}
+
+.widget-overdue {
+  grid-column: span 4;
+  margin-left:-14px;
+}
+
+.widget-recent {
+  grid-column: span 6;
+}
+
+.widget-fine {
+  grid-column: span 5;
+}
+
+/* ========================================================
+   COMMON WIDGET CARD DESIGN
+   ======================================================== */
+.widget-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.widget-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.widget-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 5px;
+}
+
+/* Height alignments for exact matches */
+.monthly-card {
+  min-height: 400px;
+  min-width: 150px;
+}
+
+.pie-card {
+  min-height: 400px;
+  width: 100%;
+}
+
+.top-books-modern {
+  min-height: 380px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.activity-card {
+  min-height: 380px;
+}
+
+.row3-card {
+  min-height: 360px;
+}
+
+/* ========================================================
+   MONTHLY CHART CARD
+   ======================================================== */
+.monthly-card {
+  position: relative;
+}
+
+.chart-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 360px;
+}
+
+.chart-filter-floating {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0c0c0d;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.chart-filter-floating:hover {
+  border-color: #cbd5e1;
+}
+
+/* ========================================================
+   LIBRARY OVERVIEW (DOUGHNUT) CARD
+   ======================================================== */
+.chart-container-pie {
+  position: relative;
+  width: 220px;
+  height: 240px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pie-card-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex: 1;
+  width: 100%;
+}
+
+.chart-center-text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.center-value {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0b0b0b;
+  line-height: 1.1;
+}
+
+.center-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #070606;
+  margin-top: 1px;
+}
+
+.custom-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  margin: 0;
+  width: auto;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.legend-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-color-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-icon-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0b0b0b;
+}
+
+.legend-value-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-count {
+  font-size: 16px;
+  font-weight: 700;
+  color: #00060f;
+}
+.legend-count.books{
+    color:#8B5CF6;
+}
+
+/* Members */
+.legend-count.members{
+    color:#3B82F6;
+}
+
+/* Issued */
+.legend-count.issued{
+    color:#10B981;
+}
+
+/* Returned */
+.legend-count.returned{
+    color:#F59E0B;
+}
+.legend-count.overdue{
+    color:#EF4444;
+}
+
+.legend-percentage {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+/* ========================================================
+   TOP BORROWED BOOKS CARD
+   ======================================================== */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.top-books-modern .popular-badge {
+  background: #f5f3ff;
+  color: #7c3aed;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.top-books-modern .sub-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #121212;
+  margin: 0 0 10px 0;
+}
+
+.book-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.book-rank-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+}
+
+.rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.rank-1 {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.rank-2 {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.rank-3 {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.rank-4 {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.book-info {
+  flex: 1;
+}
+
+.book-info h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 6px 0;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  animation: fillProgress 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fillProgress {
+  from {
+    width: 0%;
+  }
+}
+
+.fill-1 {
+  background: #8b5cf6;
+}
+
+.fill-2 {
+  background: #3b82f6;
+}
+
+.fill-3 {
+  background: #10b981;
+}
+
+.fill-4 {
+  background: #f59e0b;
+}
+
+.count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 50px;
+}
+
+.count-number {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.1;
+}
+
+.count-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #000000;
+  margin-top: 2px;
+}
+
+.borrow-footer {
+  display: flex;
+  justify-content: space-between;
+  background: #f8fafc;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border-top: 1px solid #f1f5f9;
+  margin-top: 16px;
+}
+
+.footer-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;  
+}
+
+.footer-stat-label {
+  font-size: 18px;
+  font-weight: 600;
+  align-items: center;
+  color: #000000;
+}
+
+.footer-stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  align-items: center;
+  color: #059cfa;
+  margin-top: 2px;
+}
+
+/* ========================================================
+   RECENT ACTIVITY TIMELINE CARD
+   ======================================================== */
+.activity-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  flex: 1;
+  justify-content: center;
+
+}
+
+.activity-card {
+  background: #dcd9d9b0;
+  width: 100%;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #fbfbfc;
+  border-radius: 12px;
+  border: 1px solid #f2f4f7;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(4px);
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.activity-border {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.border-blue {
+  background-color: #3b82f6;
+}
+
+.border-purple {
+  background-color: #8b5cf6;
+}
+
+.border-green {
+  background-color: #10b981;
+}
+
+.border-orange {
+  background-color: #f97316;
+}
+
+.timeline-icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.bg-blue {
+  background-color: #1376f8;
+}
+
+.bg-purple {
+  background-color: #8b5cf6;
+}
+
+.bg-green {
+  background-color: #10b981;
+}
+
+.bg-orange {
+  background-color: #f97316;
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.timeline-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: #0f0e0e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timeline-time {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ea2903;
+  margin-top: 2px;
+}
+
+/* ========================================================
+   UPCOMING RETURNS CARD
+   ======================================================== */
+.returns-card {
+  background-color: #fff1f2 !important;
+  border: 1px solid #ffe4e6 !important;
+  min-height: 360px;
+  width: 92%;
+}
+
+.returns-card h2 {
+  color: #0f0f10 !important;
+}
+
+.returns-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  justify-content: flex-start;
+  padding: 8px 0;
+}
+
+.return-item-modern {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  background: #ffffff !important;
+  border-radius: 12px;
+  border-left: 4px solid #2563eb !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.return-book-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #dc2626 !important;
+  margin: 0;
+}
+
+.return-member-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #080808 !important;
+}
+
+.due-badge-pill {
+  background-color: #2563eb;
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: inline-block;
+  width: fit-content;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+/* ========================================================
+   MOST ACTIVE MEMBERS CARD (RADIAL METERS)
+   ======================================================== */
+.member-grid-modern {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: center;
+  flex: 1;
+}
+
+.member-card-modern {
+  position: relative;
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 14px 10px;
+  border: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  height: 230px;
+  width: 93%;
+}
+
+.member-card-modern:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.member-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #e2e8f0;
+  color: #0d0e0e;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.progress-circle-wrapper {
+  margin-bottom: 8px;
+}
+
+.progress-circle-modern {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  position: relative;
+  animation: scaleCircle 0.6s ease;
+}
+
+.progress-circle-modern::before {
+  content: '';
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.circle-value {
+  position: relative;
+  z-index: 2;
+}
+
+.purple {
+  background: conic-gradient(#7c3aed 0deg 360deg, #e2e8f0 360deg);
+  color: #7c3aed;
+}
+
+.blue {
+  background: conic-gradient(#3b82f6 0deg 280deg, #e2e8f0 280deg);
+  color: #3b82f6;
+}
+
+.green {
+  background: conic-gradient(#10b981 0deg 220deg, #e2e8f0 220deg);
+  color: #10b981;
+}
+
+.member-name-text {
+  font-size: 17px;
+  font-weight: 700;
+  color: #090909;
+  margin: 6px 0 2px 0;
+  text-align: center;
+}
+
+.member-books-read {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0e0e0f;
+}
+
+@keyframes scaleCircle {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ========================================================
+   RECENTLY ADDED BOOKS CARD
+   ======================================================== */
+.recent-books-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+  justify-content: center;
+}
+
+.recent-books-card {
+  background: #5496f3b8;
+  min-height: 380px;
+}
+
+.widget-header1 h2 {
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.recent-book-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 12px;
+  background: #f5f6f7;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: slideInLeft 0.5s ease forwards;
+}
+
+.recent-book-cover {
+  width: 25px;
+  height: 47px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.book-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: rgba(0, 0, 0, 0.15);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 2;
+}
+
+.book-design {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.book-logo {
+  width: 18px;
+  height: 18px;
+  opacity: 0.95;
+}
+
+.book-cover-0 {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+}
+
+.book-cover-1 {
+  background: linear-gradient(135deg, #78350f, #451a03);
+}
+
+.book-cover-2 {
+  background: linear-gradient(135deg, #10b981, #047857);
+}
+
+.book-cover-3 {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.recent-book-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.recent-book-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000206;
+}
+
+.recent-book-date {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ef5609;
+  margin-top: 2px;
+}
+
+@keyframes slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ========================================================
+   OVERDUE MEMBERS CARD
+   ======================================================== */
+.overdue-list-modern {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  flex: 1;
+  justify-content: flex-start;
+  margin-bottom: 0;
+  height: 100%;
+
+}
+
+
+.overdue-item-modern {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+}
+
+.overdue-profile-sec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-avatar {
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #ef4444;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.overdue-details h4 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0c0c0c;
+  margin: 0;
+}
+
+.overdue-details p {
+  font-size: 14px;
+  font-weight: 500;
+  color: #7c3aed;
+  margin: 2px 0 0 0;
+}
+
+.overdue-red-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff4d4f, #d90429);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(255, 0, 0, .25);
+  flex-shrink: 0;
+}
+
+.overdue-days-circle span {
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 800;
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+
+/* ========================================================
+   FINE COLLECTION SUMMARY CARD
+   ======================================================== */
+.fine-stacked-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+  justify-content: center;
+  margin-bottom: 55px;
+}
+
+.fine-stacked-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.fine-stacked-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.fine-card-icon-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.green-theme {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.orange-theme {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.fine-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.fine-card-content {
+  display: flex;
+  flex-direction: column;
+  height: 70px;
+}
+
+.fine-label {
+  font-size: 19px;
+  font-weight: 600;
+  color: #0d0d0e;
+}
+
+.fine-amount {
+  font-size: 25px;
+  font-weight: 800;
+  margin: 2px 0 0 0;
+  line-height: 2.1;
+}
+
+.green-text {
+  color: #16a34a;
+}
+
+.orange-text {
+  color: #ea580c;
+}
+
+/* ========================================================
+   DRAG AND DROP CDK STYLING
+   ======================================================== */
+.edit-mode .widget-wrapper {
+  cursor: grab;
+}
+
+.edit-mode .widget-wrapper:active {
+  cursor: grabbing;
+}
+
+.edit-mode .widget-card {
+  outline: 2px dashed rgba(124, 58, 237, 0.45);
+  outline-offset: 4px;
+}
+
+.drag-handle {
+  background: #7c3aed;
+  color: #ffffff;
+  text-align: center;
+  padding: 6px 12px;
+  border-radius: 10px 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: -4px;
+  user-select: none;
+}
+
+.cdk-drag-preview {
+  opacity: 1 !important;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  max-width: 100%;
+}
+
+.cdk-drag-preview .widget-card {
+  margin: 0;
+  max-width: 100%;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.2 !important;
+  background: rgba(124, 58, 237, 0.05) !important;
+  border: 2px dashed #7c3aed;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.cdk-drag-animating,
+.dashboard-widgets.cdk-drop-list-dragging .widget-wrapper:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drag-disabled .drag-handle {
+  display: none;
+}
+
+.cdk-drag {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* ========================================================
+   FADE UP/IN ANIMATIONS
+   ======================================================== */
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.widget-card {
+  opacity: 0;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.widget-wrapper:nth-child(1) .widget-card {
+  animation-delay: 0.05s;
+}
+
+.widget-wrapper:nth-child(2) .widget-card {
+  animation-delay: 0.1s;
+}
+
+.widget-wrapper:nth-child(3) .widget-card {
+  animation-delay: 0.15s;
+}
+
+.widget-wrapper:nth-child(4) .widget-card {
+  animation-delay: 0.2s;
+}
+
+.widget-wrapper:nth-child(5) .widget-card {
+  animation-delay: 0.25s;
+}
+
+.widget-wrapper:nth-child(6) .widget-card {
+  animation-delay: 0.3s;
+}
+
+.widget-wrapper:nth-child(7) .widget-card {
+  animation-delay: 0.35s;
+}
+
+.widget-wrapper:nth-child(8) .widget-card {
+  animation-delay: 0.4s;
+}
+
+.widget-wrapper:nth-child(9) .widget-card {
+  animation-delay: 0.45s;
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ========================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ======================================================== */
+/* Tablet Layout */
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .dashboard-widgets {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .widget-monthly,
+  .widget-pie,
+  .widget-topbooks,
+  .widget-activity,
+  .widget-returns,
+  .widget-active,
+  .widget-overdue,
+  .widget-recent,
+  .widget-fine {
+    grid-column: span 1;
+  }
+
+  .widget-monthly,
+  .widget-topbooks {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile Layout */
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-widgets {
+    grid-template-columns: 1fr;
+  }
+
+  .widget-monthly,
+  .widget-pie,
+  .widget-topbooks,
+  .widget-activity,
+  .widget-returns,
+  .widget-active,
+  .widget-overdue,
+  .widget-recent,
+  .widget-fine {
+    grid-column: span 1;
+  }
+
+  .member-grid-modern {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-title {
+    font-size: 22px;
+  }
+}
+
+/* ========================================================
+   PREMIUM COLOR COMBINATIONS (IMAGE 4 COMPATIBLE)
+   ======================================================== */
+/* Top Row Stats Cards */
+/* ===========================
+   Animated Border Glow
+=========================== */
+
+
+.stats-card-0 {
+  background: #f9fafb !important;
+  border: 1px solid #b0d5f7c1 !important;
+}
+
+.stats-card-0 .stats-value {
+  color: #111111 !important;
+}
+
+.stats-card-0 .stats-title {
+  color: #00a6ff !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+}
+
+.stats-card-0 .trend-up,
+.stats-card-0 .trend-arrow,
+.stats-card-0 .trend-text {
+  color: #24a7ed !important;
+}
+
+.stats-card-1 {
+  background: #fcfcfc !important;
+  border: 1px solid #e9d5ff !important;
+}
+
+.stats-card-1 .stats-value {
+  color: #0d0d0d !important;
+}
+
+.stats-card-1 .stats-title {
+  color: #9333ea !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+
+}
+
+.stats-card-1 .trend-up,
+.stats-card-1 .trend-arrow,
+.stats-card-1 .trend-text {
+  color: #9333ea !important;
+}
+
+.stats-card-2 {
+  background: #ffffff !important;
+  border: 1px solid #ffedd5 !important;
+}
+
+.stats-card-2 .stats-value {
+  color: #090909 !important;
+}
+
+.stats-card-2 .stats-title {
+  color: #ea580c !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+}
+
+.stats-card-2 .trend-up,
+.stats-card-2 .trend-arrow,
+.stats-card-2 .trend-text {
+  color: #ea580c !important;
+}
+
+.stats-card-3 {
+  background: #ffffff !important;
+  border: 1px solid #d1fae5 !important;
+}
+
+.stats-card-3 .stats-value {
+  color: #0c0c0c !important;
+}
+
+.stats-card-3 .stats-title {
+  color: #059669 !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+}
+
+.stats-card-3 .trend-up,
+.stats-card-3 .trend-arrow,
+.stats-card-3 .trend-text {
+  color: #059669 !important;
+}
+
+.stats-card-4 {
+  background: #ffffff !important;
+  border: 1px solid #fee2e2 !important;
+}
+
+.stats-card-4 .stats-value {
+  color: #0a0a0a !important;
+}
+
+.stats-card-4 .stats-title {
+  color: #dc2626 !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+}
+
+.stats-card-4 .trend-down,
+.stats-card-4 .trend-arrow,
+.stats-card-4 .trend-text {
+  color: #dc2626 !important;
+}
+
+/* Most Active Members */
+.active-members-radial {
+  background-color: #faf5ff !important;
+  border: 1px solid #e9d5ff !important;
+}
+
+.active-members-radial h2 {
+  color: #6d28d9 !important;
+}
+
+.active-members-radial .member-card-modern {
+  background-color: #ffffff !important;
+  border: 1px solid #f3e8ff !important;
+  box-shadow: 0 4px 6px -1px rgba(124, 58, 237, 0.05), 0 2px 4px -1px rgba(124, 58, 237, 0.03) !important;
+}
+
+.active-members-radial .member-name-text {
+  color: #4b5563 !important;
+}
+
+.active-members-radial .member-books-read {
+  color: #7c3aed !important;
+  font-weight: 700 !important;
+}
+
+.active-members-radial .member-badge {
+  background: #f3e8ff !important;
+  color: #7c3aed !important;
+}
+
+/* Overdue Members */
+.overdue-card {
+  background-color: #fffbeb !important;
+  border: 1px solid #fef3c7 !important;
+  padding: 20px 12px !important;
+  width: 110% !important;
+}
+
+.overdue-card h2 {
+  color: #b45309 !important;
+}
+
+.overdue-card .overdue-item-modern {
+  background-color: #ffffff !important;
+  border: 1px solid #fef3c7 !important;
+  box-shadow: 0 4px 6px -1px rgba(217, 119, 6, 0.03) !important;
+  margin-bottom: 10px;
+}
+
+.overdue-card .overdue-red-badge {
+  background: linear-gradient(135deg, #ff4d4f, #d90429) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 50% !important;
+  width: 56px !important;
+  height: 56px !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 10px rgba(255, 0, 0, .25) !important;
+}
+
+.overdue-card .profile-avatar {
+  background-color: #fee2e2 !important;
+  color: #dc2626 !important;
+}
+
+/* Recently Added Books */
+.recent-books-card {
+  background-color: #4d82f6 !important;
+  border: 1px solid #1d4ed8 !important;
+}
+
+.recent-books-card h2 {
+  color: #ffffff !important;
+}
+
+.recent-books-card .recent-book-row {
+  background-color: #ffffff !important;
+  border: 1px solid #bfdbfe !important;
+}
+
+.recent-books-card .recent-book-title {
+  color: #1e293b !important;
+}
+
+.recent-books-card .recent-book-date {
+  color: #ea580c !important;
+}
+
+.recent-books-card .recent-book-cover {
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Fine Collection Summary */
+.fine-modern {
+  background-color: #ecfdf5 !important;
+  border: 1px solid #d1fae5 !important;
+}
+
+.fine-modern h2 {
+  color: #065f46 !important;
+}
+
+.fine-modern .fine-stacked-card {
+  background-color: #ffffff !important;
+  border: 1px solid #a7f3d0 !important;
+  box-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.03) !important;
+}
+
+.fine-modern .fine-label {
+  color: #374151 !important;
+}

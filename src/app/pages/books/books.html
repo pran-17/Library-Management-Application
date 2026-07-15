@@ -1,0 +1,106 @@
+<div class="books-container">
+
+  <h2>📚 Books Management</h2>
+
+  <!-- Top Row -->
+  <div class="top-controls">
+
+    <div class="book-count">
+      Total Books: {{ books.length }}
+    </div>
+
+    <input
+      type="text"
+      class="search-box"
+      placeholder="Search by title, author, category..."
+      [(ngModel)]="searchText">
+
+    <select
+      class="filter-box"
+      [(ngModel)]="selectedCategory">
+
+      <option value="">All Categories</option>
+      <option value="Technology">Technology</option>
+      <option value="Programming">Programming</option>
+      <option value="Science">Science</option>
+      <option value="Fiction">Fiction</option>
+
+    </select>
+
+    <button
+      class="add-btn"
+      (click)="showAddForm = !showAddForm">
+
+      ➕ Add Book
+
+    </button>
+
+  </div>
+
+  <!-- Add Book Form -->
+  <div
+    *ngIf="showAddForm"
+    class="book-form">
+
+    <h3>Add New Book</h3>
+
+    <input
+      type="text"
+      placeholder="Book Title"
+      [(ngModel)]="newBook.title">
+
+    <input
+      type="text"
+      placeholder="Author"
+      [(ngModel)]="newBook.author">
+
+    <input
+      type="number"
+      placeholder="Year"
+      [(ngModel)]="newBook.year">
+
+    <input
+      type="text"
+      placeholder="Category"
+      [(ngModel)]="newBook.category">
+
+    <button
+      class="save-btn"
+      (click)="addBook()">
+
+      Save Book
+
+    </button>
+
+  </div>
+
+  <!-- Books Table -->
+  <table>
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Year</th>
+        <th>Category</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let book of filteredBooks">
+
+        <td>{{ book.id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.year }}</td>
+        <td>{{ book.category }}</td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
